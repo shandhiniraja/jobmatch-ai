@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  jobmatch-api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.adk
+    ports:
+      - "8000:8000"
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - PORT=8000
+      - DEBUG=true
+    volumes:
+      - ./backend:/app/backend
+      - ./frontend:/app/frontend
+    command: uvicorn backend.api_adk_server:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - jobmatch-network
+
+  # Optional: MongoDB for production
+  # mongodb:
+  #   image: mongo:6.0
+  #   ports:
+  #     - "27017:27017"
+  #   volumes:
+  #     - mongodb_data:/data/db
+  #   networks:
+  #     - jobmatch-network
+
+networks:
+  jobmatch-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:

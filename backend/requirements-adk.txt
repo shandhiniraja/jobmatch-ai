@@ -1,0 +1,22 @@
+# Google ADK and Gemini AI
+google-adk>=0.1.0
+google-generativeai>=0.5.0
+
+# Web Framework
+fastapi>=0.104.0
+uvicorn>=0.24.0
+pydantic>=2.5.0
+python-multipart>=0.0.6
+
+# Utilities
+python-dotenv>=1.0.0
+httpx>=0.25.0
+asyncio>=3.4.3
+requests>=2.31.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Development
+python-dotenv>=1.0.0
